@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知財サポート｜特許・知財の取得をプロが丁寧にサポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:       #185fa5;
+  --blue-mid:   #1252881;
+  --blue-dark:  #042c53;
+  --green:      #0f6e56;
+  --white:      #ffffff;
+  --off-white:  #f7f9fc;
+  --gray-50:    #f4f6f9;
+  --gray-100:   #eef1f6;
+  --gray-200:   #dde3ed;
+  --gray-400:   #94a3b8;
+  --gray-500:   #64748b;
+  --gray-700:   #334155;
+  --gray-900:   #0f172a;
+  --font-serif: 'Noto Serif JP', serif;
+  --font-sans:  'Noto Sans JP', sans-serif;
+  --radius:     10px;
+  --radius-lg:  18px;
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.06);
+  --shadow:     0 4px 20px rgba(0,0,0,0.07);
+  --shadow-lg:  0 8px 36px rgba(0,0,0,0.11);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--gray-900);
+  background: var(--white);
+  line-height: 1.75;
+  font-size: 15px;
+  padding-bottom: 68px;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* ─────────────────────────────────
+   STICKY BAR — シンプル・勧誘感なし
+───────────────────────────────── */
+#sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: var(--blue-dark);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 24px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  flex-wrap: wrap;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+#sticky-bar.visible { transform: translateY(0); }
+
+.sticky-text { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+
+.btn-sticky {
+  background: var(--white); color: var(--blue-dark);
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.85rem;
+  padding: 8px 22px; border-radius: 50px; text-decoration: none;
+  border: none; cursor: pointer; transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn-sticky:hover { opacity: 0.88; }
+
+/* ─────────────────────────────────
+   HEADER
+───────────────────────────────── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 24px;
+}
+
+.header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--blue); text-decoration: none; letter-spacing: 0.04em;
+}
+
+.btn-header {
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.82rem;
+  background: var(--blue); color: var(--white);
+  padding: 8px 20px; border-radius: 50px; text-decoration: none;
+  border: none; cursor: pointer; transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.btn-header:hover { background: #124e8a; }
+
+/* ─────────────────────────────────
+   HERO — クリーン・権威・余白重視
+───────────────────────────────── */
+#hero {
+  background: var(--off-white);
+  padding: 80px 24px 72px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.hero-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center;
+}
+
+@media (min-width: 768px) { .hero-inner { grid-template-columns: 1fr 1fr; } }
+
+.hero-content { display: flex; flex-direction: column; gap: 0; }
+
+.hero-category {
+  display: inline-block;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--blue); text-transform: uppercase;
+  margin-bottom: 22px; opacity: 0.85;
+}
+
+.hero-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.0rem);
+  font-weight: 700; line-height: 1.55;
+  color: var(--gray-900); margin-bottom: 20px;
+}
+
+.hero-h1 em { font-style: normal; color: var(--blue); }
+
+.hero-sub {
+  font-size: 0.95rem; color: var(--gray-500);
+  line-height: 1.9; margin-bottom: 36px;
+  max-width: 440px;
+}
+
+.hero-cta-block { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+.btn-primary-lg {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: var(--white);
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.95rem;
+  padding: 13px 28px; border-radius: 50px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.22s; letter-spacing: 0.02em;
+}
+
+.btn-primary-lg:hover { background: #124e8a; box-shadow: 0 4px 18px rgba(24,95,165,0.3); transform: translateY(-1px); }
+
+.hero-trust {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.75rem; color: var(--gray-400);
+}
+
+.hero-trust-dot { width: 3px; height: 3px; background: var(--gray-400); border-radius: 50%; }
+
+.hero-stats {
+  display: flex; gap: 24px; margin-top: 40px;
+  padding-top: 32px; border-top: 1px solid var(--gray-200);
+  flex-wrap: wrap;
+}
+
+.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+
+.hero-stat-num {
+  font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;
+  color: var(--blue); line-height: 1;
+}
+
+.hero-stat-label { font-size: 0.72rem; color: var(--gray-400); }
+
+.hero-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+.hero-img img { width: 100%; }
+
+/* ─────────────────────────────────
+   SECTION COMMONS
+───────────────────────────────── */
+section { padding: 88px 24px; }
+.section-inner { max-width: 1080px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--blue); text-transform: uppercase;
+  margin-bottom: 12px; display: block;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 700; line-height: 1.45;
+  color: var(--gray-900); margin-bottom: 12px;
+}
+
+.section-lead {
+  font-size: 0.93rem; color: var(--gray-500);
+  line-height: 1.9; max-width: 560px;
+}
+
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mt-auto { margin-top: auto; }
+
+/* ─────────────────────────────────
+   PROFILE
+───────────────────────────────── */
+#profile { background: var(--white); padding: 80px 24px; }
+
+.profile-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr; gap: 52px; align-items: start;
+}
+
+@media (min-width: 768px) { .profile-inner { grid-template-columns: 260px 1fr; } }
+
+.profile-left { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+
+.profile-photo {
+  width: 180px; height: 180px; border-radius: 50%;
+  overflow: hidden; border: 3px solid var(--gray-200);
+  box-shadow: var(--shadow);
+}
+
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-tags { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+
+.profile-tag {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 6px; padding: 5px 12px;
+  font-size: 0.73rem; font-weight: 700; color: var(--gray-700); text-align: center;
+}
+
+.profile-right { display: flex; flex-direction: column; gap: 20px; }
+
+.profile-name { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.profile-position { font-size: 0.85rem; font-weight: 700; color: var(--blue); margin-top: 4px; opacity: 0.85; }
+
+.profile-bio {
+  font-size: 0.92rem; color: var(--gray-500); line-height: 1.95;
+  padding: 16px 20px; background: var(--gray-50);
+  border-radius: var(--radius); border-left: 3px solid var(--blue);
+}
+
+.profile-sub-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--gray-400); text-transform: uppercase; margin-bottom: 8px;
+}
+
+.career-list { display: flex; flex-direction: column; gap: 6px; }
+
+.career-item {
+  display: flex; gap: 10px; font-size: 0.87rem;
+  color: var(--gray-700); line-height: 1.65; align-items: flex-start;
+}
+
+.career-item::before { content: "—"; color: var(--blue); flex-shrink: 0; opacity: 0.7; }
+
+.media-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.media-chip {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 6px; padding: 4px 12px;
+  font-size: 0.75rem; font-weight: 700; color: var(--gray-500);
+}
+
+/* ─────────────────────────────────
+   WORRIES
+───────────────────────────────── */
+#worries { background: var(--gray-50); }
+
+.worries-grid {
+  display: grid; grid-template-columns: 1fr; gap: 16px;
+}
+
+@media (min-width: 560px) { .worries-grid { grid-template-columns: repeat(2,1fr); } }
+@media (min-width: 900px) { .worries-grid { grid-template-columns: repeat(4,1fr); } }
+
+.worry-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 24px 20px; border: 1px solid var(--gray-200);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow 0.2s;
+}
+
+.worry-card:hover { box-shadow: var(--shadow); }
+.worry-icon { font-size: 1.5rem; }
+.worry-card p { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); line-height: 1.6; }
+
+/* ─────────────────────────────────
+   DIAGNOSIS
+───────────────────────────────── */
+#diagnosis { background: var(--white); }
+
+.diag-box {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg); padding: 40px 36px;
+  max-width: 680px; margin: 0 auto;
+}
+
+.progress-wrap { margin-bottom: 28px; }
+
+.progress-meta {
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; color: var(--gray-400);
+  margin-bottom: 6px; font-weight: 700;
+}
+
+.progress-bar-bg { height: 4px; background: var(--gray-200); border-radius: 50px; overflow: hidden; }
+
+.progress-bar-fill {
+  height: 100%; background: var(--blue);
+  border-radius: 50px; transition: width 0.4s ease;
+}
+
+.diag-question-text {
+  font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700;
+  color: var(--gray-900); margin-bottom: 20px; line-height: 1.65;
+}
+
+.diag-options { display: flex; flex-direction: column; gap: 8px; }
+
+.diag-option {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius); padding: 12px 18px;
+  font-size: 0.9rem; font-weight: 500; color: var(--gray-700);
+  cursor: pointer; transition: all 0.15s; text-align: left;
+  font-family: var(--font-sans);
+}
+
+.diag-option:hover { border-color: var(--blue); color: var(--blue); background: #f0f5fb; }
+.diag-option.selected { border-color: var(--blue); background: #f0f5fb; color: var(--blue); font-weight: 700; }
+
+.diag-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 24px; gap: 12px;
+}
+
+.btn-diag-back {
+  background: transparent; border: 1.5px solid var(--gray-200);
+  color: var(--gray-500); padding: 9px 20px; border-radius: 50px;
+  font-size: 0.85rem; font-family: var(--font-sans); font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+
+.btn-diag-back:hover { border-color: var(--gray-500); }
+
+.btn-diag-next {
+  background: var(--blue); color: var(--white);
+  padding: 11px 28px; border-radius: 50px; font-size: 0.92rem;
+  font-family: var(--font-sans); font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.2s;
+  opacity: 0.35; pointer-events: none;
+}
+
+.btn-diag-next.active { opacity: 1; pointer-events: auto; }
+.btn-diag-next.active:hover { background: #124e8a; }
+
+/* Email step */
+#diag-email-step { display: none; flex-direction: column; gap: 18px; }
+
+.email-teaser {
+  background: var(--white); border-radius: var(--radius);
+  padding: 16px 20px; border: 1px solid var(--gray-200);
+  display: flex; align-items: center; gap: 14px;
+}
+
+.teaser-emoji { font-size: 1.8rem; flex-shrink: 0; }
+.teaser-label { font-family: var(--font-serif); font-size: 1.0rem; font-weight: 700; }
+.teaser-sub { font-size: 0.75rem; color: var(--gray-400); margin-top: 2px; }
+
+.email-offer-box {
+  background: var(--white); border-radius: var(--radius);
+  padding: 18px 20px; border: 1px solid var(--gray-200);
+}
+
+.email-offer-title {
+  font-size: 0.88rem; font-weight: 700; color: var(--gray-700);
+  margin-bottom: 10px;
+}
+
+.email-offer-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+.email-offer-list li {
+  display: flex; gap: 8px; font-size: 0.85rem; color: var(--gray-500); align-items: flex-start;
+}
+
+.email-offer-list li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+.email-form-box {
+  background: var(--white); border-radius: var(--radius);
+  padding: 22px; border: 1.5px solid var(--blue);
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.email-form-label { font-size: 0.85rem; font-weight: 700; color: var(--gray-700); }
+
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+.form-field label { font-size: 0.75rem; font-weight: 700; color: var(--gray-500); }
+
+.form-field input {
+  border: 1.5px solid var(--gray-200); border-radius: 7px;
+  padding: 9px 13px; font-size: 0.9rem;
+  font-family: var(--font-sans); color: var(--gray-900);
+  outline: none; transition: border-color 0.2s; background: var(--white);
+}
+
+.form-field input:focus { border-color: var(--blue); }
+
+.btn-email-submit {
+  background: var(--blue); color: var(--white);
+  padding: 11px 22px; border-radius: 50px; font-size: 0.93rem;
+  font-family: var(--font-sans); font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+
+.btn-email-submit:hover { background: #124e8a; }
+
+.email-skip {
+  background: transparent; border: none;
+  color: var(--gray-400); font-size: 0.78rem;
+  cursor: pointer; text-decoration: underline;
+  font-family: var(--font-sans); text-align: center;
+}
+
+.email-privacy { font-size: 0.7rem; color: var(--gray-400); text-align: center; line-height: 1.6; }
+
+/* Result */
+.diag-result { display: none; flex-direction: column; gap: 20px; }
+.diag-result.visible { display: flex; }
+
+.result-indicator {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700;
+}
+
+.result-emoji { font-size: 1.8rem; }
+
+.result-body {
+  background: var(--white); border-radius: var(--radius);
+  padding: 20px; border-left: 4px solid var(--blue);
+  font-size: 0.92rem; color: var(--gray-700); line-height: 1.9;
+}
+
+.result-body.red { border-color: #dc2626; }
+.result-body.yellow { border-color: #d97706; }
+.result-body.blue { border-color: var(--blue); }
+
+.result-cta { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.diag-restart {
+  background: transparent; border: none;
+  color: var(--gray-400); font-size: 0.78rem;
+  cursor: pointer; text-decoration: underline; font-family: var(--font-sans);
+}
+
+/* ─────────────────────────────────
+   TRUST (STATS)
+───────────────────────────────── */
+#trust { background: var(--blue-dark); padding: 80px 24px; }
+
+.trust-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center;
+}
+
+@media (min-width: 768px) { .trust-inner { grid-template-columns: 1fr 1fr; } }
+
+.trust-stats { display: flex; flex-direction: column; gap: 16px; }
+
+.stat-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 20px 24px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+
+.stat-num { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: #93c5fd; line-height: 1; }
+.stat-label { font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+
+.trust-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.3); }
+.trust-img img { width: 100%; }
+
+/* ─────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────── */
+#testimonials { background: var(--gray-50); }
+
+.testimonials-grid {
+  display: grid; grid-template-columns: 1fr; gap: 20px;
+}
+
+@media (min-width: 640px) { .testimonials-grid { grid-template-columns: repeat(2,1fr); } }
+@media (min-width: 900px) { .testimonials-grid { grid-template-columns: repeat(3,1fr); } }
+
+.t-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 28px 24px; border: 1px solid var(--gray-200);
+  display: flex; flex-direction: column; gap: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.t-card:hover { box-shadow: var(--shadow); }
+
+.t-header { display: flex; align-items: center; gap: 12px; }
+
+.t-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--gray-100); }
+.t-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.t-name { font-size: 0.88rem; font-weight: 700; color: var(--gray-900); }
+.t-profile { font-size: 0.72rem; color: var(--gray-400); margin-top: 2px; }
+.t-stars { font-size: 0.8rem; color: #f59e0b; letter-spacing: 2px; }
+
+.t-quote {
+  font-size: 0.88rem; color: var(--gray-600);
+  line-height: 1.9; flex: 1;
+  border-left: 2px solid var(--gray-200); padding-left: 12px;
+}
+
+.t-result {
+  background: var(--gray-50); border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.t-result-label {
+  font-size: 0.68rem; font-weight: 700; color: var(--green);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px;
+}
+
+.t-result-text { font-size: 0.83rem; color: var(--gray-700); font-weight: 700; line-height: 1.5; }
+
+/* Inline CTA link */
+.inline-cta {
+  text-align: center; margin-top: 44px;
+}
+
+.btn-inline {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.88rem;
+  color: var(--blue); text-decoration: none;
+  border-bottom: 1.5px solid var(--blue); padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+
+.btn-inline:hover { opacity: 0.7; }
+
+/* ─────────────────────────────────
+   PROCESS (新セクション)
+───────────────────────────────── */
+#process { background: var(--white); }
+
+.process-steps {
+  display: grid; grid-template-columns: 1fr; gap: 0;
+  max-width: 820px; margin: 0 auto 36px;
+}
+
+@media (min-width: 640px) { .process-steps { grid-template-columns: repeat(4,1fr); } }
+
+.process-step {
+  display: flex; flex-direction: column; gap: 10px;
+  align-items: center; text-align: center;
+  padding: 24px 16px; position: relative;
+}
+
+@media (min-width: 640px) {
+  .process-step:not(:last-child)::after {
+    content: "→";
+    position: absolute; right: -8px; top: 36px;
+    color: var(--gray-200); font-size: 1.1rem;
+  }
+}
+
+.process-num {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--blue); color: var(--white);
+  font-family: var(--font-serif); font-size: 1rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.process-title { font-size: 0.88rem; font-weight: 700; color: var(--gray-900); line-height: 1.5; }
+
+.process-note { font-size: 0.75rem; color: var(--gray-400); line-height: 1.5; }
+
+.process-disclaimer {
+  max-width: 560px; margin: 0 auto;
+  background: var(--gray-50); border-radius: var(--radius);
+  padding: 16px 20px; text-align: center;
+}
+
+.process-disclaimer p {
+  font-size: 0.82rem; color: var(--gray-500); line-height: 1.85;
+}
+
+/* ─────────────────────────────────
+   SERVICE
+───────────────────────────────── */
+#service { background: var(--gray-50); }
+
+.service-grid {
+  display: grid; grid-template-columns: 1fr; gap: 20px;
+}
+
+@media (min-width: 768px) { .service-grid { grid-template-columns: repeat(3,1fr); } }
+
+.service-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 32px 26px; border: 1px solid var(--gray-200);
+  display: flex; flex-direction: column; gap: 12px;
+  position: relative; transition: box-shadow 0.2s;
+}
+
+.service-card:hover { box-shadow: var(--shadow); }
+
+.service-step {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--blue); text-transform: uppercase; opacity: 0.75;
+}
+
+.service-title { font-family: var(--font-serif); font-size: 1.0rem; font-weight: 700; line-height: 1.45; }
+
+.service-benefit {
+  font-size: 0.88rem; font-weight: 700; color: var(--blue);
+  line-height: 1.55;
+}
+
+.service-desc { font-size: 0.85rem; color: var(--gray-500); line-height: 1.85; }
+
+/* ─────────────────────────────────
+   PRICING
+───────────────────────────────── */
+#pricing { background: var(--white); }
+
+.pricing-grid {
+  display: grid; grid-template-columns: 1fr; gap: 20px;
+  max-width: 860px; margin: 0 auto;
+}
+
+@media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(3,1fr); } }
+
+.pricing-card {
+  border: 1.5px solid var(--gray-200); border-radius: var(--radius-lg);
+  padding: 28px 22px; display: flex; flex-direction: column; gap: 10px;
+  position: relative; background: var(--white);
+  transition: box-shadow 0.2s;
+}
+
+.pricing-card:hover { box-shadow: var(--shadow); }
+.pricing-card.popular { border-color: var(--blue); }
+
+.popular-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--blue); color: var(--white);
+  font-size: 0.7rem; font-weight: 700; padding: 3px 14px;
+  border-radius: 50px; white-space: nowrap;
+}
+
+.pricing-name { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 700; color: var(--gray-700); }
+.pricing-price { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; color: var(--blue); line-height: 1.2; }
+.pricing-price span { font-size: 0.9rem; font-weight: 500; color: var(--gray-400); }
+.pricing-desc { font-size: 0.83rem; color: var(--gray-500); line-height: 1.75; }
+.pricing-divider { border: none; border-top: 1px solid var(--gray-100); }
+
+.btn-outline-blue {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.83rem;
+  color: var(--blue); border: 1.5px solid var(--blue);
+  background: transparent; padding: 9px 18px; border-radius: 50px;
+  text-decoration: none; cursor: pointer; transition: all 0.2s; width: 100%;
+}
+
+.btn-outline-blue:hover { background: #f0f5fb; }
+
+.btn-filled-blue {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.83rem;
+  color: var(--white); background: var(--blue);
+  padding: 9px 18px; border-radius: 50px;
+  text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; width: 100%;
+}
+
+.btn-filled-blue:hover { background: #124e8a; }
+
+/* ─────────────────────────────────
+   FAQ
+───────────────────────────────── */
+#faq { background: var(--gray-50); }
+
+.faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+
+.faq-item {
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid var(--gray-200); overflow: hidden;
+}
+
+.faq-q {
+  width: 100%; background: none; border: none; text-align: left;
+  padding: 18px 22px; font-family: var(--font-sans); font-size: 0.9rem;
+  font-weight: 700; color: var(--gray-900); cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; transition: background 0.15s;
+}
+
+.faq-q:hover { background: var(--gray-50); }
+.faq-q-text { flex: 1; line-height: 1.55; }
+
+.faq-arrow {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gray-100); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+  transition: transform 0.3s, background 0.2s;
+  font-size: 0.65rem; color: var(--gray-500);
+}
+
+.faq-item.open .faq-arrow { transform: rotate(180deg); background: var(--blue); color: var(--white); }
+
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; padding: 0 22px; }
+.faq-item.open .faq-a { max-height: 260px; padding: 0 22px 18px; }
+
+.faq-a p { font-size: 0.87rem; color: var(--gray-500); line-height: 1.9; border-top: 1px solid var(--gray-100); padding-top: 14px; }
+
+/* ─────────────────────────────────
+   CTA
+───────────────────────────────── */
+#cta {
+  background: var(--blue-dark);
+  padding: 88px 24px;
+}
+
+.cta-inner { max-width: 640px; margin: 0 auto; }
+
+.cta-top { text-align: center; margin-bottom: 44px; }
+
+.cta-top .section-eyebrow { color: #93c5fd; }
+.cta-top .section-title { color: var(--white); margin-bottom: 12px; }
+.cta-top p { font-size: 0.92rem; color: rgba(255,255,255,0.65); line-height: 1.9; }
+
+.cta-form {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg); padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.cta-form-head { text-align: center; }
+.cta-form-title { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.cta-form-note { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+.cta-form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 520px) { .cta-form-row { grid-template-columns: 1fr 1fr; } }
+
+.cta-field { display: flex; flex-direction: column; gap: 5px; }
+
+.cta-field label {
+  font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.6);
+  display: flex; align-items: center; gap: 5px;
+}
+
+.req {
+  background: rgba(220,38,38,0.75); color: var(--white);
+  font-size: 0.58rem; font-weight: 700; padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.cta-field input,
+.cta-field select,
+.cta-field textarea {
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 7px; padding: 10px 13px;
+  font-size: 0.9rem; font-family: var(--font-sans);
+  background: rgba(255,255,255,0.08); color: var(--white);
+  outline: none; transition: border-color 0.2s;
+}
+
+.cta-field input::placeholder,
+.cta-field textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+.cta-field input:focus,
+.cta-field select:focus,
+.cta-field textarea:focus { border-color: rgba(255,255,255,0.5); }
+
+.cta-field select option { background: var(--blue-dark); }
+.cta-field textarea { resize: vertical; min-height: 84px; }
+
+.cta-submit {
+  background: var(--white); color: var(--blue-dark);
+  border: none; border-radius: 50px;
+  padding: 14px 28px; font-size: 0.97rem; font-weight: 700;
+  font-family: var(--font-sans); cursor: pointer;
+  transition: all 0.2s; width: 100%;
+}
+
+.cta-submit:hover { opacity: 0.9; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+.cta-guarantees {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+  margin-top: 28px;
+}
+
+.cta-guarantee {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.78rem; color: rgba(255,255,255,0.6);
+}
+
+.cta-guarantee-icon { color: #93c5fd; }
+
+.cta-privacy-note { font-size: 0.68rem; color: rgba(255,255,255,0.35); text-align: center; margin-top: 12px; }
+
+/* ─────────────────────────────────
+   FOOTER
+───────────────────────────────── */
+footer {
+  background: var(--gray-900); color: rgba(255,255,255,0.4);
+  text-align: center; padding: 32px 24px; font-size: 0.77rem;
+}
+
+.footer-logo {
+  font-family: var(--font-serif); font-size: 0.97rem;
+  color: rgba(255,255,255,0.75); margin-bottom: 8px; font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  section { padding: 64px 16px; }
+  #hero { padding: 60px 16px 56px; }
+  .diag-box { padding: 28px 20px; }
+  .cta-form { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div id="sticky-bar">
+  <span class="sticky-text">初回30分・完全無料のご相談を承っています</span>
+  <a href="#cta" class="btn-sticky">まず話を聞いてもらう →</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">知財サポート</a>
+    <a href="#cta" class="btn-header">まず話を聞いてみる →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-category">Intellectual Property Consulting</span>
+
+      <h1 class="hero-h1">
+        「特許って、自分には<br>関係ない」と<br>
+        思っていませんか？
+      </h1>
+
+      <p class="hero-sub">
+        知財の専門家が、あなたの状況を丁寧に整理します。<br>
+        費用・必要性・手続き——<br>
+        まずは一緒に確認するところから始めましょう。
+      </p>
+
+      <div class="hero-cta-block">
+        <a href="#diagnosis" class="btn-primary-lg">まず無料で診断する →</a>
+        <div class="hero-trust">
+          <span>知識ゼロでも大丈夫</span>
+          <span class="hero-trust-dot"></span>
+          <span>準備不要</span>
+          <span class="hero-trust-dot"></span>
+          <span>強引な勧誘なし</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">300<small style="font-size:1rem;">件+</small></span>
+          <span class="hero-stat-label">累計相談実績</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">15<small style="font-size:1rem;">年</small></span>
+          <span class="hero-stat-label">業界経験</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">98<small style="font-size:1rem;">%</small></span>
+          <span class="hero-stat-label">顧客満足度</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://placehold.co/580x480/e8f0f9/185fa5?text=コンサルタント" alt="知財コンサルタント" width="580" height="480">
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" style="background:var(--white);padding:80px 24px;">
+  <div class="profile-inner">
+    <div class="profile-left">
+      <div class="profile-photo">
+        <img src="https://placehold.co/180x180/e8f0f9/185fa5?text=Photo" alt="コンサルタント" width="180" height="180">
+      </div>
+      <div class="profile-tags">
+        <div class="profile-tag">弁理士登録 第○○○○○号</div>
+        <div class="profile-tag">知財管理技能士 1級</div>
+        <div class="profile-tag">MBA（経営学修士）</div>
+      </div>
+    </div>
+    <div class="profile-right">
+      <div>
+        <span class="section-eyebrow">コンサルタント紹介</span>
+        <div class="profile-name">山田 太郎</div>
+        <div class="profile-position">知財戦略コンサルタント・弁理士</div>
+      </div>
+      <p class="profile-bio">
+        大手製造業の知財部長として200件以上の特許出願を指揮後、独立。「専門家への相談はハードルが高い」と感じている中小企業・個人事業主の方が、安心して一歩を踏み出せる環境を作ることをミッションとしています。相談件数300件超、顧客満足度98%。
+      </p>
+      <div>
+        <div class="profile-sub-label">経歴</div>
+        <div class="career-list">
+          <div class="career-item">大手電機メーカー 知財部門 15年（特許出願累計200件以上を担当）</div>
+          <div class="career-item">同社 知財戦略部長として国内・海外特許ポートフォリオを統括</div>
+          <div class="career-item">独立後、スタートアップ・中小企業・個人事業主の知財戦略を支援（累計300件超）</div>
+          <div class="career-item">知財教育セミナー登壇実績 50回以上</div>
+        </div>
+      </div>
+      <div>
+        <div class="profile-sub-label">メディア掲載・登壇実績</div>
+        <div class="media-chips">
+          <span class="media-chip">日経ビジネス</span>
+          <span class="media-chip">Forbes JAPAN</span>
+          <span class="media-chip">東洋経済オンライン</span>
+          <span class="media-chip">Yahoo!ニュース</span>
+          <span class="media-chip">NHK 取材協力</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORRIES -->
+<section id="worries">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:44px;">
+      <span class="section-eyebrow">こんなお悩みはありませんか</span>
+      <h2 class="section-title">はじめての方が抱える、4つの不安</h2>
+    </div>
+    <div class="worries-grid">
+      <div class="worry-card">
+        <div class="worry-icon">🤔</div>
+        <p>特許が必要かどうか、そもそも判断できない</p>
+      </div>
+      <div class="worry-card">
+        <div class="worry-icon">⏰</div>
+        <p>忙しくて専門家に相談する時間がない</p>
+      </div>
+      <div class="worry-card">
+        <div class="worry-icon">💰</div>
+        <p>費用がいくらかかるかわからなくて不安</p>
+      </div>
+      <div class="worry-card">
+        <div class="worry-icon">🔒</div>
+        <p>アイデアを話して、情報が漏れないか心配</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section id="diagnosis">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:8px;">
+      <span class="section-eyebrow">無料診断ツール</span>
+    </div>
+    <div class="text-center" style="margin-bottom:10px;">
+      <h2 class="section-title">特許必要性チェック</h2>
+    </div>
+    <p class="section-lead text-center mx-auto" style="margin-bottom:36px;">5つの質問に答えるだけで、今あなたがすべきアクションがわかります</p>
+
+    <div class="diag-box">
+      <div id="diag-quiz">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="prog-label">質問 1 / 5</span>
+            <span id="prog-pct">20%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="prog-fill" style="width:20%;"></div>
+          </div>
+        </div>
+        <p class="diag-question-text" id="diag-q-text"></p>
+        <div class="diag-options" id="diag-options"></div>
+        <div class="diag-nav">
+          <button class="btn-diag-back" id="diag-back" style="visibility:hidden;">← 前へ</button>
+          <button class="btn-diag-next" id="diag-next">次へ →</button>
+        </div>
+      </div>
+
+      <div id="diag-email-step">
+        <div class="email-teaser" id="email-teaser">
+          <div class="teaser-emoji" id="teaser-emoji"></div>
+          <div>
+            <div class="teaser-label" id="teaser-label"></div>
+            <div class="teaser-sub">あなたの診断結果が出ました</div>
+          </div>
+        </div>
+        <div class="email-offer-box">
+          <div class="email-offer-title">診断タイプ別「知財保護スタートガイド」を無料でお届けします</div>
+          <ul class="email-offer-list">
+            <li>業種別・特許取得費用の相場表（最新版）</li>
+            <li>アイデアが今すぐ守られているか確認できる10のチェックリスト</li>
+            <li>よくある失敗事例と対処法</li>
+          </ul>
+        </div>
+        <div class="email-form-box">
+          <div class="email-form-label">メールアドレスを入力して結果を受け取る</div>
+          <div class="form-field">
+            <label for="field-name">お名前</label>
+            <input type="text" id="field-name" placeholder="例：山田 太郎">
+          </div>
+          <div class="form-field">
+            <label for="field-email">メールアドレス</label>
+            <input type="email" id="field-email" placeholder="例：taro@example.com">
+          </div>
+          <button class="btn-email-submit" id="btn-email-submit">ガイドを受け取って結果を見る →</button>
+          <button class="email-skip" id="email-skip">受け取らずに結果だけ見る</button>
+          <p class="email-privacy">個人情報は厳重に管理し、第三者への提供は一切行いません。</p>
+        </div>
+      </div>
+
+      <div class="diag-result" id="diag-result">
+        <div class="result-indicator" id="result-indicator"></div>
+        <div class="result-body" id="result-body"></div>
+        <div class="result-cta">
+          <a href="#cta" class="btn-primary-lg" style="font-size:0.93rem;padding:12px 28px;">まず話を聞いてもらう（初回無料）→</a>
+          <button class="diag-restart" id="diag-restart">もう一度診断する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="trust-inner">
+    <div>
+      <span class="section-eyebrow" style="color:#93c5fd;">実績・信頼</span>
+      <h2 class="section-title" style="color:var(--white);margin-bottom:28px;">選ばれる理由</h2>
+      <div class="trust-stats">
+        <div class="stat-card">
+          <div class="stat-num">300件+</div>
+          <div class="stat-label">累計相談実績（個人事業主〜上場企業まで）</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">15年</div>
+          <div class="stat-label">大手メーカー知財部門での実務経験</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">顧客満足度（2024年自社調査、n=124）</div>
+        </div>
+      </div>
+    </div>
+    <div class="trust-img">
+      <img src="https://placehold.co/420x320/0a2240/6ea8d0?text=実績・受賞歴" alt="実績" width="420" height="320">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:44px;">
+      <span class="section-eyebrow">お客様の声</span>
+      <h2 class="section-title">「話してよかった」の声が届いています</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="t-card">
+        <div class="t-header">
+          <div class="t-avatar">
+            <img src="https://placehold.co/48x48/ddeaf7/185fa5?text=T" alt="" width="48" height="48">
+          </div>
+          <div>
+            <div class="t-name">T.K さん</div>
+            <div class="t-profile">ITスタートアップ創業者・30代・東京都</div>
+          </div>
+        </div>
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">
+          「特許なんて大企業がやるもの」と思い込んでいました。でも、自社のサービスが模倣されて初めて焦って相談したら、「もう少し早ければ先手が打てた」と言われて。あのひと言がなければ今頃どうなっていたか。気づかせてもらえて本当によかったです。
+        </div>
+        <div class="t-result">
+          <div class="t-result-label">相談後の変化</div>
+          <div class="t-result-text">初回相談から2ヶ月で出願完了。競合の追随を法的に抑止できるようになった</div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-header">
+          <div class="t-avatar">
+            <img src="https://placehold.co/48x48/e0f0ea/0f6e56?text=S" alt="" width="48" height="48">
+          </div>
+          <div>
+            <div class="t-name">S.M さん</div>
+            <div class="t-profile">食品製造・個人事業主・40代・大阪府</div>
+          </div>
+        </div>
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">
+          費用が数百万かかると聞いていたので、何年も諦めていました。でも実際に相談してみたら「あなたの場合は○○万円台で収まります」と具体的な数字を出してくれて。費用も手続きも、全部わかってから決められたのが一番の安心でした。
+        </div>
+        <div class="t-result">
+          <div class="t-result-label">相談後の変化</div>
+          <div class="t-result-text">想定費用の半分以下でレシピの特許取得に成功。商品の差別化で売上が1.4倍に</div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-header">
+          <div class="t-avatar">
+            <img src="https://placehold.co/48x48/fef3c7/92400e?text=W" alt="" width="48" height="48">
+          </div>
+          <div>
+            <div class="t-name">W.M さん</div>
+            <div class="t-profile">建設資材メーカー・経営者・50代・愛知県</div>
+          </div>
+        </div>
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">
+          同業他社にそっくりな製品を出されて3年間、悔しい思いをしていました。どこに相談すればいいかもわからなかった。山田さんに相談してから3ヶ月で法的措置まで進めることができました。もっと早く来ればよかったというのが、正直な気持ちです。
+        </div>
+        <div class="t-result">
+          <div class="t-result-label">相談後の変化</div>
+          <div class="t-result-text">実用新案取得により競合製品の販売差し止めに成功。3年分の損害を回収</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-cta">
+      <a href="#cta" class="btn-inline">あなたも相談してみませんか →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS (新セクション) -->
+<section id="process">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:44px;">
+      <span class="section-eyebrow">ご相談の流れ</span>
+      <h2 class="section-title">申し込みから相談まで、4つのステップ</h2>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-num">1</div>
+        <div class="process-title">フォームで<br>お申し込み</div>
+        <div class="process-note">所要1〜2分<br>準備不要</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">2</div>
+        <div class="process-title">担当者より<br>ご連絡</div>
+        <div class="process-note">1営業日以内<br>メールにて</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">3</div>
+        <div class="process-title">日程を<br>ご調整</div>
+        <div class="process-note">ご都合のよい<br>日時をご選択</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">4</div>
+        <div class="process-title">オンラインで<br>ご相談</div>
+        <div class="process-note">30分・無料<br>Zoom等</div>
+      </div>
+    </div>
+
+    <div class="process-disclaimer">
+      <p>
+        申し込み後に強引な勧誘は一切ありません。<br>
+        日程調整後であっても、キャンセルはいつでも可能です。<br>
+        「話を聞くだけ」でお帰りいただいてもまったく構いません。
+      </p>
+    </div>
+
+    <div class="inline-cta" style="margin-top:36px;">
+      <a href="#cta" class="btn-inline">相談を申し込む →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:44px;">
+      <span class="section-eyebrow">サービス内容</span>
+      <h2 class="section-title">3つのステップで知財を守ります</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-step">Step 01</div>
+        <div class="service-title">現状ヒアリング・診断</div>
+        <div class="service-benefit">「何が必要か」がはっきりわかります</div>
+        <p class="service-desc">不要なコストをかけず、本当に守るべきものだけを守る戦略を一緒に見つけます。「これは特許になる？」という段階から歓迎しています。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-step">Step 02</div>
+        <div class="service-title">戦略立案・方向性の整理</div>
+        <div class="service-benefit">費用・手続き・スケジュールが一目でわかります</div>
+        <p class="service-desc">特許・商標・意匠から最適な手段を提案。「次に何をすればいいか」が明確になり、迷いなく前に進めます。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-step">Step 03</div>
+        <div class="service-title">継続サポート・伴走</div>
+        <div class="service-benefit">一人で悩まず、事業に集中できます</div>
+        <p class="service-desc">出願後も疑問が出たらすぐに聞ける環境を用意しています。「あれ、どうすればいい？」をそのままにしない伴走型のサポートです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:44px;">
+      <span class="section-eyebrow">料金</span>
+      <h2 class="section-title">明確な料金で、安心してご相談ください</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <p class="pricing-name">初回相談</p>
+        <p class="pricing-price">無料</p>
+        <hr class="pricing-divider">
+        <p class="pricing-desc">30分のオンライン相談。準備不要・知識不要。「相談すべきか迷っている」方のための入口です。</p>
+        <div class="mt-auto" style="padding-top:14px;">
+          <a href="#cta" class="btn-outline-blue">申し込む →</a>
+        </div>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">人気 No.1</div>
+        <p class="pricing-name">スポット相談</p>
+        <p class="pricing-price">¥15,000 <span>/ 回</span></p>
+        <hr class="pricing-divider">
+        <p class="pricing-desc">60分の個別相談。方向性・アクションプラン・費用感を一度に把握できます。</p>
+        <div class="mt-auto" style="padding-top:14px;">
+          <a href="#cta" class="btn-filled-blue">申し込む →</a>
+        </div>
+      </div>
+      <div class="pricing-card">
+        <p class="pricing-name">継続サポート</p>
+        <p class="pricing-price">¥30,000 <span>/ 月</span></p>
+        <hr class="pricing-divider">
+        <p class="pricing-desc">月2回の定期相談＋メール相談。出願から完了まで伴走します。</p>
+        <div class="mt-auto" style="padding-top:14px;">
+          <a href="#cta" class="btn-outline-blue">申し込む →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:44px;">
+      <span class="section-eyebrow">よくあるご質問</span>
+      <h2 class="section-title">はじめての方からよくいただく質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-q-text">特許の知識がまったくなくても相談できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>もちろんです。知識ゼロの方のご相談が全体の7割以上を占めます。専門用語を使わず、あなたのペースでわかりやすくご説明しますのでご安心ください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-q-text">アイデアがあるかどうかも自分ではよくわかりません</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>それで大丈夫です。「これって特許になる？」という段階のご相談が最も多いです。まずは話を聞かせていただき、一緒に整理するところから始めましょう。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-q-text">相談内容やアイデアが外部に漏れる心配はありませんか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>ご安心ください。ご相談前に守秘義務契約（NDA）を締結した上でお話しいただけます。また弁理士法により情報の守秘は法的に義務付けられています。相談内容が外部に漏れることは一切ありません。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-q-text">相談だけでも費用はかかりますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>初回30分の相談は完全無料です。費用が発生する前に必ずご説明・ご確認しますので、突然の請求は一切ありません。「聞くだけ」でお帰りいただいても構いません。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-q-text">オンラインのみですか？対面の相談も可能ですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>基本はZoomなどオンラインでの対応です。ご要望によって対面もご相談可能です。全国どこからでもご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-top">
+      <span class="section-eyebrow">無料相談</span>
+      <h2 class="section-title">まず、話してみるだけで<br>大丈夫です。</h2>
+      <p>知識ゼロ・準備なし・気軽にどうぞ。<br>初回30分は完全無料、オンラインで完結します。</p>
+    </div>
+
+    <form class="cta-form" onsubmit="handleFormSubmit(event)">
+      <div class="cta-form-head">
+        <div class="cta-form-title">無料相談を申し込む</div>
+        <div class="cta-form-note">送信後、1営業日以内にご連絡します</div>
+      </div>
+
+      <div class="cta-form-row">
+        <div class="cta-field">
+          <label for="cta-name">お名前 <span class="req">必須</span></label>
+          <input type="text" id="cta-name" placeholder="山田 太郎" required>
+        </div>
+        <div class="cta-field">
+          <label for="cta-email">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="cta-email" placeholder="taro@example.com" required>
+        </div>
+      </div>
+
+      <div class="cta-field">
+        <label for="cta-service">ご希望のサービス</label>
+        <select id="cta-service">
+          <option value="">選択してください</option>
+          <option value="free">初回無料相談（30分）</option>
+          <option value="spot">スポット相談（60分・¥15,000）</option>
+          <option value="monthly">継続サポート（月額¥30,000）</option>
+          <option value="unsure">まだ決めていない・まず相談したい</option>
+        </select>
+      </div>
+
+      <div class="cta-field">
+        <label for="cta-message">ご相談内容（任意）</label>
+        <textarea id="cta-message" placeholder="例：Webサービスを開発中です。特許が必要かどうかわからず、まず確認したいと思っています。"></textarea>
+      </div>
+
+      <button type="submit" class="cta-submit">話を聞いてもらう（初回無料）→</button>
+      <p class="cta-privacy-note">入力された個人情報は相談対応のみに使用し、第三者への提供は行いません。</p>
+    </form>
+
+    <div class="cta-guarantees">
+      <div class="cta-guarantee"><span class="cta-guarantee-icon">✓</span>初回30分 完全無料</div>
+      <div class="cta-guarantee"><span class="cta-guarantee-icon">✓</span>守秘義務契約あり</div>
+      <div class="cta-guarantee"><span class="cta-guarantee-icon">✓</span>強引な勧誘なし</div>
+      <div class="cta-guarantee"><span class="cta-guarantee-icon">✓</span>オンラインで完結</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">知財サポート</div>
+  <p>&copy; 2024 知財サポート. All rights reserved.</p>
+</footer>
+
+<script>
+/* ── Diagnosis ── */
+const questions = [
+  { text: "あなたのビジネスの状況を教えてください", options: ["個人事業主・フリーランス","中小企業・スタートアップ","会社員として副業・開発中","その他"], weights: [2,3,2,1] },
+  { text: "自分だけのアイデアや技術・商品がありますか？", options: ["はっきりとある","なんとなくある","あるかどうかわからない","まだない"], weights: [3,2,1,0] },
+  { text: "そのアイデア、すでに他の人に話したことはありますか？", options: ["はい、話したことがある","いいえ、まだ誰にも話していない","わからない"], weights: [3,1,2] },
+  { text: "競合他社に真似されたら困る、と感じますか？", options: ["とても困る","少し困る","あまり気にしていない"], weights: [3,2,0] },
+  { text: "特許や知財について今どのくらい知っていますか？", options: ["まったく知らない","名前は聞いたことがある","少し知っている","ある程度知っている"], weights: [0,1,2,3] }
+];
+
+const results = [
+  { minScore: 10, emoji: "🔴", label: "今すぐ動くべき状況です", color: "red",
+    body: "あなたのアイデアは今この瞬間もリスクにさらされています。すでに他者に話した経験があり、競合に模倣されるリスクが高い状態です。早急に専門家へ相談し、保護の手を打ちましょう。" },
+  { minScore: 5, emoji: "🟡", label: "準備を始めるタイミングです", color: "yellow",
+    body: "アイデアはあるのに、まだ動けていない状態です。このタイミングで動き出すことで、競合より一歩先に進めます。知識ゼロでも大丈夫。まずは一緒に整理するところから始めましょう。" },
+  { minScore: 0, emoji: "🔵", label: "まず知ることから始めましょう", color: "blue",
+    body: "まだ方向性が定まっていない段階ですが、問題ありません。「自分に知財が必要かどうか」から確認できる、気軽な相談をご用意しています。まずは話を聞かせてください。" }
+];
+
+let current = 0, answers = [], selectedOption = null, pendingResult = null;
+
+const qText = document.getElementById("diag-q-text");
+const optionsWrap = document.getElementById("diag-options");
+const progFill = document.getElementById("prog-fill");
+const progLabel = document.getElementById("prog-label");
+const progPct = document.getElementById("prog-pct");
+const nextBtn = document.getElementById("diag-next");
+const backBtn = document.getElementById("diag-back");
+const quiz = document.getElementById("diag-quiz");
+const emailStep = document.getElementById("diag-email-step");
+const resultWrap = document.getElementById("diag-result");
+
+function renderQuestion(index) {
+  const q = questions[index];
+  qText.textContent = q.text;
+  optionsWrap.innerHTML = "";
+  selectedOption = null;
+  nextBtn.classList.remove("active");
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "diag-option";
+    btn.textContent = opt;
+    if (answers[index] === i) { btn.classList.add("selected"); selectedOption = i; nextBtn.classList.add("active"); }
+    btn.addEventListener("click", () => {
+      optionsWrap.querySelectorAll(".diag-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedOption = i;
+      nextBtn.classList.add("active");
+    });
+    optionsWrap.appendChild(btn);
+  });
+
+  const pct = Math.round(((index + 1) / questions.length) * 100);
+  progFill.style.width = pct + "%";
+  progLabel.textContent = `質問 ${index + 1} / ${questions.length}`;
+  progPct.textContent = pct + "%";
+  backBtn.style.visibility = index === 0 ? "hidden" : "visible";
+  nextBtn.textContent = index === questions.length - 1 ? "結果を見る" : "次へ →";
+}
+
+function calcScore() {
+  return answers.reduce((sum, optIdx, qIdx) => sum + (questions[qIdx].weights[optIdx] || 0), 0);
+}
+
+function showEmailStep() {
+  const res = results.find(r => calcScore() >= r.minScore) || results[results.length - 1];
+  pendingResult = res;
+  quiz.style.display = "none";
+  document.getElementById("teaser-emoji").textContent = res.emoji;
+  document.getElementById("teaser-label").textContent = res.label;
+  emailStep.style.display = "flex";
+}
+
+function showResult() {
+  emailStep.style.display = "none";
+  const res = pendingResult;
+  document.getElementById("result-indicator").innerHTML = `<span class="result-emoji">${res.emoji}</span><span>${res.label}</span>`;
+  const body = document.getElementById("result-body");
+  body.textContent = res.body;
+  body.className = `result-body ${res.color}`;
+  resultWrap.classList.add("visible");
+}
+
+nextBtn.addEventListener("click", () => {
+  if (selectedOption === null) return;
+  answers[current] = selectedOption;
+  if (current < questions.length - 1) { current++; renderQuestion(current); }
+  else { showEmailStep(); }
+});
+
+backBtn.addEventListener("click", () => { if (current > 0) { current--; renderQuestion(current); } });
+document.getElementById("btn-email-submit").addEventListener("click", showResult);
+document.getElementById("email-skip").addEventListener("click", showResult);
+document.getElementById("diag-restart").addEventListener("click", () => {
+  current = 0; answers = []; selectedOption = null; pendingResult = null;
+  quiz.style.display = "block";
+  emailStep.style.display = "none";
+  resultWrap.classList.remove("visible");
+  renderQuestion(0);
+});
+
+renderQuestion(0);
+
+/* ── FAQ ── */
+document.querySelectorAll(".faq-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".faq-item");
+    const isOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
+    if (!isOpen) item.classList.add("open");
+  });
+});
+
+/* ── Sticky bar ── */
+const stickyBar = document.getElementById("sticky-bar");
+const heroEl = document.getElementById("hero");
+const ctaEl = document.getElementById("cta");
+
+window.addEventListener("scroll", () => {
+  const heroBottom = heroEl.getBoundingClientRect().bottom;
+  const ctaTop = ctaEl.getBoundingClientRect().top;
+  stickyBar.classList.toggle("visible", heroBottom < 0 && ctaTop > window.innerHeight);
+}, { passive: true });
+
+/* ── Form ── */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector(".cta-submit");
+  btn.textContent = "送信が完了しました。1営業日以内にご連絡します。";
+  btn.style.background = "rgba(255,255,255,0.7)";
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
